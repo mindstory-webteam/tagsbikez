@@ -599,16 +599,21 @@ const BikeDetailView = ({ bike }) => {
             )}
           </div>
 
-          {bike.stats && bike.stats.length > 0 && (
-            <div className="bdv-stats-grid">
-              {bike.stats.map((s, i) => (
-                <div className="bdv-stat-item" key={i}>
-                  <span className="bdv-stat-val">{s.val}</span>
-                  <span className="bdv-stat-label">{s.label}</span>
-                </div>
-              ))}
-            </div>
-          )}
+          {(() => {
+            const validStats = (bike.stats || []).filter(
+              (s) => s && s.val && String(s.val).trim() !== '' && String(s.val).trim() !== '-'
+            );
+            return validStats.length > 0 ? (
+              <div className="bdv-stats-grid">
+                {validStats.map((s, i) => (
+                  <div className="bdv-stat-item" key={i}>
+                    <span className="bdv-stat-val">{s.val}</span>
+                    <span className="bdv-stat-label">{s.label}</span>
+                  </div>
+                ))}
+              </div>
+            ) : null;
+          })()}
 
           <div className="bdv-footer">
             <a
@@ -624,17 +629,19 @@ const BikeDetailView = ({ bike }) => {
               </span>
             </a>
 
-            <a
-              href={bike.brochure}
-              download
-              className="bdv-anim-btn bdv-anim-btn-secondary"
-            >
-              <span className="bdv-anim-btn-icon"><Download size={18} /></span>
-              <span className="bdv-anim-btn-track">
-                <span className="bdv-anim-btn-label">Brochure</span>
-                <span className="bdv-anim-btn-clone">Brochure</span>
-              </span>
-            </a>
+            {bike.brochure && String(bike.brochure).trim() !== '' && (
+              <a
+                href={bike.brochure}
+                download
+                className="bdv-anim-btn bdv-anim-btn-secondary"
+              >
+                <span className="bdv-anim-btn-icon"><Download size={18} /></span>
+                <span className="bdv-anim-btn-track">
+                  <span className="bdv-anim-btn-label">Brochure</span>
+                  <span className="bdv-anim-btn-clone">Brochure</span>
+                </span>
+              </a>
+            )}
           </div>
         </div>
       </div>

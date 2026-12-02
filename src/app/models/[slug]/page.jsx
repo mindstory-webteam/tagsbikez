@@ -33,14 +33,17 @@ function normalizeBike(b) {
       : null,
   }));
 
-  // stats: prefer existing stats[] array, else build from flat fields
-  const stats = b.stats && b.stats.length > 0
+  // stats: prefer existing stats[] array, else build from flat fields; strip empty/placeholder values
+  const rawStats = b.stats && b.stats.length > 0
     ? b.stats
     : [
         b.engine_cc   && { label: 'Engine', val: b.engine_cc },
         b.power       && { label: 'Power',  val: b.power },
         b.torque      && { label: 'Torque', val: b.torque },
       ].filter(Boolean);
+  const stats = rawStats.filter(
+    (s) => s && s.val && String(s.val).trim() !== '' && String(s.val).trim() !== '-'
+  );
 
   // stories: prefer existing stories[], else build from top_about + features
   const stories = b.stories && b.stories.length > 0
@@ -151,6 +154,10 @@ export async function generateMetadata({ params }) {
     },
   };
 
+  const isComingSoon =
+    Boolean(bike.comingSoon) ||
+    ((!bike.colors || bike.colors.length === 0) && (!bike.stats || bike.stats.length === 0));
+
   const matched = metadataMap[slug];
   const title = matched ? matched.title : `${bike.name} in Kerala | Tags Bikez`;
   const description = matched ? matched.description : (bike.description || `Explore the Royal Enfield ${bike.name} at Tags Bikez, Kerala.`);
@@ -163,6 +170,12 @@ export async function generateMetadata({ params }) {
     alternates: {
       canonical: pageUrl,
     },
+    ...(isComingSoon && {
+      robots: {
+        index: false,
+        follow: false,
+      },
+    }),
     openGraph: {
       type: "website",
       locale: "en_IN",

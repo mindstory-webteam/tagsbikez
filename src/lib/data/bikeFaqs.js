@@ -420,14 +420,48 @@ export function getBikeFaqs(slug, bikeName, bike = {}) {
     return faqs;
   }
 
+  const isComingSoon =
+    Boolean(bike?.comingSoon) ||
+    ((!bike?.colors || bike.colors.length === 0) && (!bike?.stats || bike.stats.length === 0));
+  const isElectric = /electric|flying[- ]?flea/i.test(`${slug || ""} ${name}`);
+
+  if (isComingSoon) {
+    return [
+      {
+        id: 1,
+        question: `When will the Royal Enfield ${name} launch in Kerala?`,
+        answer: `Official launch timelines, variants, and Kerala showroom arrival dates for the ${name} are yet to be announced by Royal Enfield. Contact Tags Bikez to register your interest and receive updates.`
+      },
+      {
+        id: 2,
+        question: `What is the expected price of the ${name} in Thrissur?`,
+        answer: `Official ex-showroom and on-road prices for the ${name} have not been announced yet. Reach out to Tags Bikez for launch pricing updates once announced.`
+      },
+      {
+        id: 3,
+        question: `Are specifications and ${isElectric ? "range" : "mileage"} details confirmed for the ${name}?`,
+        answer: `Full technical specifications, ${isElectric ? "battery range, charging details," : "engine output, mileage,"} and variant features will be published once Royal Enfield releases official figures.`
+      },
+      {
+        id: 4,
+        question: `Can I book a test ride or reserve the ${name} at Tags Bikez?`,
+        answer: `Test rides and bookings will open after the official launch announcement. You can enquire with Tags Bikez in Thrissur or Palakkad to be notified as soon as bookings begin.`
+      }
+    ];
+  }
+
   const category = (typeof bike.category === "object" ? bike.category?.name : bike.category) || "Motorcycle";
   const emiText = bike.emiStarting ? `starting at ₹${Number(bike.emiStarting).toLocaleString('en-IN')}` : "at attractive interest rates";
 
   return [
     {
       id: 1,
-      question: `What is the expected mileage and fuel efficiency of the ${name}?`,
-      answer: `The Royal Enfield ${name} delivers a competitive fuel efficiency optimized for both city commuting and highway cruising. Exact figures vary based on riding style, load, and road conditions.`
+      question: isElectric
+        ? `What is the expected riding range of the ${name}?`
+        : `What is the expected mileage and fuel efficiency of the ${name}?`,
+      answer: isElectric
+        ? `The Royal Enfield ${name} is an electric motorcycle whose real-world range depends on riding mode, terrain, and traffic conditions. Contact Tags Bikez for official range specifications.`
+        : `The Royal Enfield ${name} delivers competitive fuel efficiency for both city commuting and highway cruising. Exact figures vary based on riding style, load, and road conditions.`
     },
     {
       id: 2,

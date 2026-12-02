@@ -50,12 +50,22 @@ export default async function sitemap() {
     // API not reachable, fallback to static bikeData
   }
 
-  const allBikeSlugs = Array.from(
-    new Set([
-      ...(bikeData || []).map((b) => b.slug),
-      ...apiBikes.map((b) => b.slug),
-    ])
-  ).filter(Boolean);
+  // Build a combined map so API coming_soon status takes priority over static fallback
+  const bikeStatusMap = new Map();
+  (bikeData || []).forEach((b) => {
+    if (b?.slug) {
+      bikeStatusMap.set(b.slug, Boolean(b.comingSoon ?? b.coming_soon));
+    }
+  });
+  (apiBikes || []).forEach((b) => {
+    if (b?.slug) {
+      bikeStatusMap.set(b.slug, Boolean(b.coming_soon ?? b.comingSoon));
+    }
+  });
+
+  const allBikeSlugs = Array.from(bikeStatusMap.entries())
+    .filter(([, isComingSoon]) => !isComingSoon)
+    .map(([slug]) => slug);
 
   const modelEntries = allBikeSlugs.map((slug) => ({
     url: `${baseUrl}/models/${slug}`,
