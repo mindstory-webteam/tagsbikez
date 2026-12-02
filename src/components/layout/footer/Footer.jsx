@@ -17,12 +17,14 @@ const locations = [
    {
     area: "Kuriachira",
     name: "TagsBikez Kuriachira",
+    href: "/",
     sales: "+91 7594960023",
     service: "+91 7594960020",
     email: "info.tags.tcr@gmail.com",
   },{
     area: "Patturaikkal",
     name: "TagsBikez Patturaikkal",
+    href: "/royal-enfield-showroom-patturaikkal",
     sales: "+91 7594960033",
     service: "+91 7594960068",
     email: "info.tags.ptkl@gmail.com",
@@ -30,6 +32,7 @@ const locations = [
   {
     area: "Irinjalakuda",
     name: "TagsBikez Irinjalakuda",
+    href: "/royal-enfield-showroom-irinjalakuda",
     sales: "+91 7594951111",
     service: "+91 7594960049",
     email: "info.tags.irj@gmail.com",
@@ -37,6 +40,7 @@ const locations = [
   {
     area: "Kodakara",
     name: "TagsBikez Kodakara",
+    href: "/royal-enfield-showroom-kodakara",
     sales: "+91 7594960033",
     service: "Coming Soon",
     email: "info.tags.ptkl@gmail.com",
@@ -44,6 +48,7 @@ const locations = [
   {
     area: "Vadakkencherry",
     name: "TagsBikez Vadakkencherry",
+    href: "/royal-enfield-showroom-vadakkencherry",
     sales: "+91 7025282011",
     service: "Coming Soon",
     email: "info.tags.vdy@gmail.com",
@@ -51,6 +56,7 @@ const locations = [
   {
     area: "Chalakudy",
     name: "TagsBikez Chalakudy",
+    href: "/royal-enfield-showroom-chalakudy",
     sales: "+91 7594954444",
     service: "+91 7594960060",
     email: "info.tags.ptkl@gmail.com",
@@ -422,7 +428,11 @@ export default function Footer() {
               {locations.map((loc) => (
                 <div key={loc.area} className="ft-loc-card">
                   <p className="ft-loc-area">{loc.area}</p>
-                  <p className="ft-loc-name">{loc.name}</p>
+                  <p className="ft-loc-name">
+                    <Link href={loc.href} style={{ color: "inherit", textDecoration: "none" }}>
+                      {loc.name}
+                    </Link>
+                  </p>
                   <hr className="ft-loc-divider" />
                   <div className="ft-loc-row">
                     <span className="ft-loc-key"><span>Sales</span><span>:</span></span>

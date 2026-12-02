@@ -1,5 +1,6 @@
 "use client";
 import React, { useState, useRef, useEffect } from 'react';
+import Link from 'next/link';
 import { FaFacebookF, FaXTwitter, FaLinkedinIn, FaYoutube, FaInstagram } from 'react-icons/fa6';
 import { Mail, Phone, MapPin, } from 'lucide-react';
 import emailjs from '@emailjs/browser';
@@ -11,6 +12,7 @@ const locations = [
     {
     name: 'TagsBikez Kuriachira',
     place: 'Kuriachira, Thrissur',
+    href: '/',
     sales: '7594960023',
     service: '7594960020',
     email: 'info.tags.tcr@gmail.com',
@@ -25,6 +27,7 @@ const locations = [
   {
     name: 'TagsBikez Patturaikkal',
     place: 'Patturaikkal, Thrissur',
+    href: '/royal-enfield-showroom-patturaikkal',
     sales: '7594960033',
     service: '7594960068',
     email: 'info.tags.ptkl@gmail.com',
@@ -39,6 +42,7 @@ const locations = [
   {
     name: 'TagsBikez Irinjalakuda',
     place: 'Irinjalakuda',
+    href: '/royal-enfield-showroom-irinjalakuda',
     sales: '7594951111',
     service: '7594960049',
     email: 'info.tags.irj@gmail.com',
@@ -53,6 +57,7 @@ const locations = [
   {
     name: 'TagsBikez Vadakkencherry',
     place: 'Vadakkencherry',
+    href: '/royal-enfield-showroom-vadakkencherry',
     sales: '+917025282011',
     service: 'Coming soon',
     email: 'info.tags.vdy@gmail.com',
@@ -67,6 +72,7 @@ const locations = [
   {
     name: 'TagsBikez Kodakara',
     place: 'Kodakara',
+    href: '/royal-enfield-showroom-kodakara',
     sales: '+917594960033',
     service: 'Coming soon',
     email: 'info.tags.ptkl@gmail.com',
@@ -81,6 +87,7 @@ const locations = [
   {
     name: 'TagsBikez Chalakudy',
     place: 'Chalakudy',
+    href: '/royal-enfield-showroom-chalakudy',
     sales: '7594954444',
     service: '7594960060',
     email: 'info.tags.ptkl@gmail.com',
@@ -741,7 +748,11 @@ const ContactSection = () => {
           {locations.map((loc, i) => (
             <div key={i} className="loc-cell">
               <span className="tag">{loc.place}</span>
-              <h4>{loc.name}</h4>
+              <h4>
+                <Link href={loc.href} style={{ color: 'inherit', textDecoration: 'none' }}>
+                  {loc.name}
+                </Link>
+              </h4>
               <div className="loc-details">
                 <span><strong>Sales:</strong> {loc.sales}</span>
                 <span><strong>Service:</strong> {loc.service}</span>
