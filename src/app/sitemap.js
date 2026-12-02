@@ -1,34 +1,41 @@
 import { bikeData } from "@/lib/data/bikes";
 import { blogsData } from "@/data/blogs";
 
+function parseSafeDate(value, fallback) {
+  if (!value) return fallback;
+  const d = new Date(value);
+  return Number.isNaN(d.getTime()) ? fallback : d;
+}
+
 export default async function sitemap() {
   const baseUrl = "https://tagsbikez.com";
+  const defaultLastMod = new Date("2026-12-02T00:00:00Z");
 
   const staticRoutes = [
-    "",
-    "/about",
-    "/blogs",
-    "/career",
-    "/contact",
-    "/gallery",
-    "/models",
-    "/testride",
-    "/privacy",
-    "/terms",
-    "/royal-enfield-showroom-chalakudy",
-    "/royal-enfield-showroom-irinjalakuda",
-    "/royal-enfield-showroom-kodakara",
-    "/royal-enfield-showroom-kunnamkulam",
-    "/royal-enfield-showroom-patturaikkal",
-    "/royal-enfield-showroom-thriprayar",
-    "/royal-enfield-showroom-vadakkencherry",
+    { path: "", lastModified: new Date("2026-12-02T00:00:00Z"), changeFrequency: "weekly", priority: 1 },
+    { path: "/about", lastModified: new Date("2026-12-02T00:00:00Z"), changeFrequency: "monthly", priority: 0.8 },
+    { path: "/blogs", lastModified: new Date("2026-12-02T00:00:00Z"), changeFrequency: "weekly", priority: 0.8 },
+    { path: "/career", lastModified: new Date("2026-11-10T00:00:00Z"), changeFrequency: "monthly", priority: 0.6 },
+    { path: "/contact", lastModified: new Date("2026-12-02T00:00:00Z"), changeFrequency: "monthly", priority: 0.8 },
+    { path: "/gallery", lastModified: new Date("2026-11-13T00:00:00Z"), changeFrequency: "weekly", priority: 0.7 },
+    { path: "/models", lastModified: new Date("2026-12-02T00:00:00Z"), changeFrequency: "weekly", priority: 0.9 },
+    { path: "/testride", lastModified: new Date("2026-11-10T00:00:00Z"), changeFrequency: "monthly", priority: 0.8 },
+    { path: "/privacy", lastModified: new Date("2026-10-01T00:00:00Z"), changeFrequency: "yearly", priority: 0.3 },
+    { path: "/terms", lastModified: new Date("2026-10-01T00:00:00Z"), changeFrequency: "yearly", priority: 0.3 },
+    { path: "/royal-enfield-showroom-chalakudy", lastModified: new Date("2026-11-10T00:00:00Z"), changeFrequency: "monthly", priority: 0.8 },
+    { path: "/royal-enfield-showroom-irinjalakuda", lastModified: new Date("2026-11-10T00:00:00Z"), changeFrequency: "monthly", priority: 0.8 },
+    { path: "/royal-enfield-showroom-kodakara", lastModified: new Date("2026-11-10T00:00:00Z"), changeFrequency: "monthly", priority: 0.8 },
+    { path: "/royal-enfield-showroom-kunnamkulam", lastModified: new Date("2026-11-10T00:00:00Z"), changeFrequency: "monthly", priority: 0.8 },
+    { path: "/royal-enfield-showroom-patturaikkal", lastModified: new Date("2026-11-10T00:00:00Z"), changeFrequency: "monthly", priority: 0.8 },
+    { path: "/royal-enfield-showroom-thriprayar", lastModified: new Date("2026-11-10T00:00:00Z"), changeFrequency: "monthly", priority: 0.8 },
+    { path: "/royal-enfield-showroom-vadakkencherry", lastModified: new Date("2026-11-10T00:00:00Z"), changeFrequency: "monthly", priority: 0.8 },
   ];
 
   const staticEntries = staticRoutes.map((route) => ({
-    url: `${baseUrl}${route || "/"}`,
-    lastModified: new Date(),
-    changeFrequency: route === "" ? "yearly" : "weekly",
-    priority: route === "" ? 1 : 0.8,
+    url: `${baseUrl}${route.path || "/"}`,
+    lastModified: route.lastModified,
+    changeFrequency: route.changeFrequency,
+    priority: route.priority,
   }));
 
   let apiBikes = [];
@@ -52,6 +59,7 @@ export default async function sitemap() {
 
   // Build a combined map so API coming_soon status takes priority over static fallback
   const bikeStatusMap = new Map();
+  const bikeDateMap = new Map();
   (bikeData || []).forEach((b) => {
     if (b?.slug) {
       bikeStatusMap.set(b.slug, Boolean(b.comingSoon ?? b.coming_soon));
@@ -60,6 +68,9 @@ export default async function sitemap() {
   (apiBikes || []).forEach((b) => {
     if (b?.slug) {
       bikeStatusMap.set(b.slug, Boolean(b.coming_soon ?? b.comingSoon));
+      if (b.updated_at || b.created_at) {
+        bikeDateMap.set(b.slug, parseSafeDate(b.updated_at || b.created_at, defaultLastMod));
+      }
     }
   });
 
@@ -69,7 +80,7 @@ export default async function sitemap() {
 
   const modelEntries = allBikeSlugs.map((slug) => ({
     url: `${baseUrl}/models/${slug}`,
-    lastModified: new Date(),
+    lastModified: bikeDateMap.get(slug) || defaultLastMod,
     changeFrequency: "weekly",
     priority: 0.8,
   }));
@@ -101,7 +112,7 @@ export default async function sitemap() {
     .filter((post) => Boolean(post?.slug))
     .map((post) => ({
       url: `${baseUrl}/blogs/${post.slug}`,
-      lastModified: post.updated_at ? new Date(post.updated_at) : new Date(),
+      lastModified: parseSafeDate(post.updated_at || post.date, defaultLastMod),
       changeFrequency: "weekly",
       priority: 0.7,
     }));
