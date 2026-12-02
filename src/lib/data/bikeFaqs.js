@@ -402,11 +402,24 @@ export const bikeFaqs = {
  * it dynamically synthesizes 5 accurate, high-quality FAQs using the bike's metadata.
  */
 export function getBikeFaqs(slug, bikeName, bike = {}) {
+  const name = bikeName || bike.name || "Royal Enfield Motorcycle";
+  const startingPrice =
+    bike?.startingPrice ||
+    (Array.isArray(bike?.colors) ? bike.colors.find((c) => c?.price)?.price : null);
+
   if (slug && bikeFaqs[slug]) {
-    return bikeFaqs[slug];
+    const faqs = bikeFaqs[slug].map((faq) => {
+      if (startingPrice && faq.id === 1 && /price/i.test(faq.question)) {
+        return {
+          ...faq,
+          answer: `The Royal Enfield ${name} starts from ${startingPrice} depending on the colour variant. The final on-road price varies by insurance, registration, and applicable charges — contact TagsBikez for an exact on-road quotation.`,
+        };
+      }
+      return faq;
+    });
+    return faqs;
   }
 
-  const name = bikeName || bike.name || "Royal Enfield Motorcycle";
   const category = (typeof bike.category === "object" ? bike.category?.name : bike.category) || "Motorcycle";
   const emiText = bike.emiStarting ? `starting at ₹${Number(bike.emiStarting).toLocaleString('en-IN')}` : "at attractive interest rates";
 
