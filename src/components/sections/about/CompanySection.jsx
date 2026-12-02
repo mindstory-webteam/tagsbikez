@@ -255,15 +255,15 @@ const CompanySection = () => {
 
             <div className="cp-stats-grid">
               <div className="cp-stat-item">
-                <h4><span ref={showroomRef}>0</span><span>+</span></h4>
+                <h4><span ref={showroomRef}>4</span><span>+</span></h4>
                 <p>Showroom locations</p>
               </div>
               <div className="cp-stat-item">
-                <h4><span ref={serviceRef}>0</span><span>+</span></h4>
+                <h4><span ref={serviceRef}>6</span><span>+</span></h4>
                 <p>Service centres</p>
               </div>
               <div className="cp-stat-item">
-                <h4><span ref={legacyRef}>0</span><span>+</span></h4>
+                <h4><span ref={legacyRef}>35</span><span>+</span></h4>
                 <p>Years family business legacy</p>
               </div>
             </div>
