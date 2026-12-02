@@ -722,6 +722,7 @@ export default function AboutSection({
                     src={src?.src || src}
                     alt=""
                     role="presentation"
+                    aria-hidden="true"
                     loading="lazy"
                   />
                 </div>

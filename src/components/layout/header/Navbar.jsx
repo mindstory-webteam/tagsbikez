@@ -11,6 +11,7 @@ const navLinks = [
   { name: "MODELS", path: "/models" },
   { name: "ABOUT", path: "/about" },
   { name: "GALLERY", path: "/gallery" },
+  { name: "BLOGS", path: "/blogs" },
   { name: "CAREER", path: "/career" },
   { name: "CONTACT", path: "/contact" },
 ];
@@ -50,7 +51,7 @@ export default function Navbar() {
       <style>{`
         .nav-links-desktop {
           display: flex;
-          gap: 32px;
+          gap: clamp(18px, 2vw, 28px);
           align-items: center;
         }
         .nav-cta {
@@ -228,6 +229,7 @@ export default function Navbar() {
               color: "#fff", fontSize: 13, fontWeight: 500,
               textDecoration: "none",
               letterSpacing: 0.3, transition: "color 0.2s",
+              whiteSpace: "nowrap",
             }}
               onMouseEnter={e => e.target.style.color = "#f51b24"}
               onMouseLeave={e => e.target.style.color = "#fff"}
