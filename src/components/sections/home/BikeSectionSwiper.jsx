@@ -1,5 +1,6 @@
 "use client";
 import { useState, useRef, useEffect } from "react";
+import { usePathname } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
 import { img } from "@/assets/assest";
@@ -25,7 +26,23 @@ const staticBikes = (bikeData || []).map((b) => ({
     : [],
 }));
 
-export default function BikeSectionSwiper() {
+export default function BikeSectionSwiper({ location }) {
+  const pathname = usePathname();
+  const resolvedLocation = (() => {
+    if (location) return location;
+    if (!pathname || pathname === "/") return "Thrissur";
+    const clean = pathname.replace(/^\/+|\/+$/g, "");
+    const showroomPrefix = "royal-enfield-showroom-";
+    const slug = clean.startsWith(showroomPrefix)
+      ? clean.slice(showroomPrefix.length)
+      : clean;
+    if (!slug) return "Thrissur";
+    return slug
+      .split("-")
+      .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
+      .join(" ");
+  })();
+  const sectionHeading = `Royal Enfield Models in ${resolvedLocation}`;
   const [categories, setCategories] = useState(["All", "Classic", "Roadster", "Cruiser", "Cafe Racer", "Adventure"]);
   const [activeTab, setActiveTab] = useState("All");
   const [bikes, setBikes] = useState(staticBikes);
@@ -191,11 +208,12 @@ export default function BikeSectionSwiper() {
         }
 
         .fv-heading {
-          font-size: 42px;
+          font-size: clamp(28px, 3vw, 40px);
           font-weight: 400;
           text-transform: uppercase;
           color: #111;
           letter-spacing: 0.04em;
+          line-height: 1.15;
           margin: 0;
           padding: 0;
         }
@@ -400,7 +418,7 @@ export default function BikeSectionSwiper() {
 
       {/* Header with Title and Tabs */}
       <div className="fv-header">
-        <h1 className="fv-heading">Our Models</h1>
+        <h1 className="fv-heading">{sectionHeading}</h1>
 
         {/* Tabs */}
         <div className="fv-top-row">
