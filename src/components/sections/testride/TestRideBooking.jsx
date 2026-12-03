@@ -1,7 +1,6 @@
 "use client";
 import React, { useState, useEffect, useMemo } from "react";
 import Image from "next/image";
-import { useSearchParams } from "next/navigation";
 import {
   ChevronDown,
   ChevronUp,
@@ -110,10 +109,9 @@ const FAQS = [
   },
 ];
 
-export default function TestRideBooking() {
-  const searchParams = useSearchParams();
-  const preSelectedBikeSlug = searchParams.get("bike") || "";
-  const preSelectedLocation = searchParams.get("location") || "";
+export default function TestRideBooking({ initialBikeSlug = "", initialLocation = "" }) {
+  const preSelectedBikeSlug = initialBikeSlug;
+  const preSelectedLocation = initialLocation;
 
   // Available motorcycles
   const availableBikes = useMemo(() => {

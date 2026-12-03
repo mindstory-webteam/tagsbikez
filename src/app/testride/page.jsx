@@ -1,4 +1,4 @@
-import React, { Suspense } from "react";
+import React from "react";
 import TestRideBooking from "@/components/sections/testride/TestRideBooking";
 
 export const metadata = {
@@ -34,7 +34,11 @@ export const metadata = {
   },
 };
 
-export default function TestRidePage() {
+export default async function TestRidePage({ searchParams }) {
+  const resolvedParams = await searchParams;
+  const initialBikeSlug = typeof resolvedParams?.bike === "string" ? resolvedParams.bike : "";
+  const initialLocation = typeof resolvedParams?.location === "string" ? resolvedParams.location : "";
+
   return (
     <>
       {/* Structured Data for SEO */}
@@ -70,17 +74,10 @@ export default function TestRidePage() {
       />
 
       <div className="testride-page bg-white min-h-screen">
-        <Suspense fallback={
-          <div style={{ minHeight: "80vh", display: "flex", alignItems: "center", justifyContent: "center", background: "#ffffff", color: "#111111" }}>
-            <div style={{ textAlign: "center" }}>
-              <div style={{ width: 40, height: 40, border: "3px solid #eee", borderTopColor: "#f51b24", borderRadius: "50%", margin: "0 auto 16px", animation: "spin 1s linear infinite" }} />
-              <p style={{ fontFamily: "var(--font-oswald), sans-serif", fontSize: 18, letterSpacing: 1, textTransform: "uppercase", color: "#111" }}>Loading Test Ride Booking...</p>
-              <style>{`@keyframes spin { to { transform: rotate(360deg); } }`}</style>
-            </div>
-          </div>
-        }>
-          <TestRideBooking />
-        </Suspense>
+        <TestRideBooking
+          initialBikeSlug={initialBikeSlug}
+          initialLocation={initialLocation}
+        />
       </div>
     </>
   );
