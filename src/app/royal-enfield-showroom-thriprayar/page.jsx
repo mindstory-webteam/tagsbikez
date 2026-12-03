@@ -45,6 +45,26 @@ export const metadata = {
 const ThriprayarPage = () => {
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": ["AutoDealer", "MotorcycleDealer", "LocalBusiness"],
+            "name": "Tags Bikez Thriprayar",
+            "url": "https://tagsbikez.com/royal-enfield-showroom-thriprayar",
+            "telephone": "+91 7594960023",
+            "email": "info.tags.tcr@gmail.com",
+            "address": {
+              "@type": "PostalAddress",
+              "streetAddress": "Thriprayar",
+              "addressLocality": "Thrissur",
+              "addressRegion": "Kerala",
+              "addressCountry": "IN",
+            },
+          }),
+        }}
+      />
        <HeroSection />
       <div id="models">
         <PopularBikes />

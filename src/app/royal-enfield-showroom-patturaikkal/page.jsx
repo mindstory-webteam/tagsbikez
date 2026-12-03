@@ -45,6 +45,32 @@ export const metadata = {
 const PatturaikkalPage = () => {
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": ["AutoDealer", "MotorcycleDealer", "LocalBusiness"],
+            "name": "Tags Bikez Patturaikkal",
+            "url": "https://tagsbikez.com/royal-enfield-showroom-patturaikkal",
+            "telephone": "+91 7594960033",
+            "email": "info.tags.ptkl@gmail.com",
+            "address": {
+              "@type": "PostalAddress",
+              "streetAddress": "Patturaikkal",
+              "addressLocality": "Thrissur",
+              "addressRegion": "Kerala",
+              "postalCode": "680022",
+              "addressCountry": "IN",
+            },
+            "geo": {
+              "@type": "GeoCoordinates",
+              "latitude": 10.538669,
+              "longitude": 76.21218,
+            },
+          }),
+        }}
+      />
        <HeroSection />
       <div id="models">
         <PopularBikes />

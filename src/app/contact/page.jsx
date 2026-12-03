@@ -37,6 +37,32 @@ export const metadata = {
 const ContactPage = () => {
   return (
     <main>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "ContactPage",
+            "name": "Contact Tags Bikez",
+            "url": "https://tagsbikez.com/contact",
+            "mainEntity": {
+              "@type": ["AutoDealer", "MotorcycleDealer"],
+              "name": "Tags Bikez",
+              "url": "https://tagsbikez.com/",
+              "telephone": "+91 7594960023",
+              "email": "info.tags.tcr@gmail.com",
+              "address": {
+                "@type": "PostalAddress",
+                "streetAddress": "Kuriachira",
+                "addressLocality": "Thrissur",
+                "addressRegion": "Kerala",
+                "postalCode": "680006",
+                "addressCountry": "IN",
+              },
+            },
+          }),
+        }}
+      />
       <ContactSection />
     </main>
   )

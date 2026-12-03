@@ -45,6 +45,32 @@ export const metadata = {
 const VadakkencherryPage = () => {
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": ["AutoDealer", "MotorcycleDealer", "LocalBusiness"],
+            "name": "Tags Bikez Vadakkencherry",
+            "url": "https://tagsbikez.com/royal-enfield-showroom-vadakkencherry",
+            "telephone": "+91 7025282011",
+            "email": "info.tags.vdy@gmail.com",
+            "address": {
+              "@type": "PostalAddress",
+              "streetAddress": "Vadakkencherry",
+              "addressLocality": "Palakkad",
+              "addressRegion": "Kerala",
+              "postalCode": "678683",
+              "addressCountry": "IN",
+            },
+            "geo": {
+              "@type": "GeoCoordinates",
+              "latitude": 10.5928,
+              "longitude": 76.4823,
+            },
+          }),
+        }}
+      />
        <HeroSection />
       <div id="models">
         <PopularBikes />

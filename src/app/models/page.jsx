@@ -1,5 +1,6 @@
 import React from 'react';
 import ModelsSection from '@/components/layout/models/ModelsSection';
+import { bikeData } from '@/lib/data/bikes';
 
 export const metadata = {
   title: "Royal Enfield Models in Kerala | Tags Bikez",
@@ -35,8 +36,30 @@ export const metadata = {
 };
 
 const ModelsPage = () => {
+  const activeModels = (bikeData || []).filter((b) => !b.comingSoon);
+
   return (
     <div className="models-main-page">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "CollectionPage",
+            "name": "Royal Enfield Models in Kerala",
+            "url": "https://tagsbikez.com/models",
+            "mainEntity": {
+              "@type": "ItemList",
+              "itemListElement": activeModels.map((b, idx) => ({
+                "@type": "ListItem",
+                "position": idx + 1,
+                "name": `Royal Enfield ${b.name}`,
+                "url": `https://tagsbikez.com/models/${b.slug}`,
+              })),
+            },
+          }),
+        }}
+      />
       <ModelsSection />
     </div>
   )

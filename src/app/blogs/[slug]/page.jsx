@@ -199,6 +199,32 @@ export default async function BlogDetail({ params }) {
 
   return (
     <div className="blog-detail-page">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "BlogPosting",
+            "headline": post.title,
+            "description": post.seo?.description || post.excerpt || post.title,
+            "image": typeof heroImage === "string" ? heroImage : "https://tagsbikez.com/og-image.png",
+            "datePublished": post.date || undefined,
+            "author": {
+              "@type": "Person",
+              "name": post.author || "Tags Bikez",
+            },
+            "publisher": {
+              "@type": "Organization",
+              "name": "Tags Bikez",
+              "url": "https://tagsbikez.com/",
+            },
+            "mainEntityOfPage": {
+              "@type": "WebPage",
+              "@id": `https://tagsbikez.com/blogs/${slug}`,
+            },
+          }),
+        }}
+      />
       <style>{`
         .blog-detail-page {
           background-color: #ffffff;

@@ -45,6 +45,32 @@ export const metadata = {
 const KodakaraPage = () => {
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": ["AutoDealer", "MotorcycleDealer", "LocalBusiness"],
+            "name": "Tags Bikez Kodakara",
+            "url": "https://tagsbikez.com/royal-enfield-showroom-kodakara",
+            "telephone": "+91 7594960033",
+            "email": "info.tags.ptkl@gmail.com",
+            "address": {
+              "@type": "PostalAddress",
+              "streetAddress": "Kodakara",
+              "addressLocality": "Thrissur",
+              "addressRegion": "Kerala",
+              "postalCode": "680684",
+              "addressCountry": "IN",
+            },
+            "geo": {
+              "@type": "GeoCoordinates",
+              "latitude": 10.3711,
+              "longitude": 76.3087,
+            },
+          }),
+        }}
+      />
        <HeroSection />
       <div id="models">
         <PopularBikes />

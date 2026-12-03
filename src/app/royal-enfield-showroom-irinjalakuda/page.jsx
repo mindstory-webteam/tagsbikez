@@ -45,6 +45,32 @@ export const metadata = {
 const IrinjalakudaPage = () => {
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": ["AutoDealer", "MotorcycleDealer", "LocalBusiness"],
+            "name": "Tags Bikez Irinjalakuda",
+            "url": "https://tagsbikez.com/royal-enfield-showroom-irinjalakuda",
+            "telephone": "+91 7594951111",
+            "email": "info.tags.irj@gmail.com",
+            "address": {
+              "@type": "PostalAddress",
+              "streetAddress": "Irinjalakuda",
+              "addressLocality": "Thrissur",
+              "addressRegion": "Kerala",
+              "postalCode": "680121",
+              "addressCountry": "IN",
+            },
+            "geo": {
+              "@type": "GeoCoordinates",
+              "latitude": 10.364498,
+              "longitude": 76.218931,
+            },
+          }),
+        }}
+      />
        <HeroSection />
       <div id="models">
         <PopularBikes />

@@ -59,5 +59,32 @@ export const dynamic = 'force-dynamic';
 
 export default async function Page() {
   const blogs = await getBlogs();
-  return <BlogsPage initialBlogs={blogs} />;
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "Blog",
+            "name": "Royal Enfield Blogs | Tags Bikez",
+            "url": "https://tagsbikez.com/blogs",
+            "publisher": {
+              "@type": "Organization",
+              "name": "Tags Bikez",
+              "url": "https://tagsbikez.com/",
+            },
+            "blogPost": (blogs || []).map((post) => ({
+              "@type": "BlogPosting",
+              "headline": post.title,
+              "url": `https://tagsbikez.com/blogs/${post.slug}`,
+              ...(post.date ? { "datePublished": post.date } : {}),
+              ...(post.image ? { "image": post.image } : {}),
+            })),
+          }),
+        }}
+      />
+      <BlogsPage initialBlogs={blogs} />
+    </>
+  );
 }

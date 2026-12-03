@@ -40,6 +40,25 @@ export const metadata = {
 const AboutPage = () => {
   return (
     <div className="about-page bg-white">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "AboutPage",
+            "name": "About Tags Bikez",
+            "url": "https://tagsbikez.com/about",
+            "mainEntity": {
+              "@type": ["AutoDealer", "MotorcycleDealer", "Organization"],
+              "name": "Tags Bikez",
+              "url": "https://tagsbikez.com/",
+              "telephone": "+91 7594960023",
+              "email": "info.tags.tcr@gmail.com",
+              "areaServed": ["Thrissur", "Palakkad", "Kerala"],
+            },
+          }),
+        }}
+      />
       <CompanySection />
       <OurMembers />
       <OurStory />
