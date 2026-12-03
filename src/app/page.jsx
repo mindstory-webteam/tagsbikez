@@ -175,6 +175,7 @@ const Home = () => {
                 "@type": ["AutoDealer", "MotorcycleDealer", "LocalBusiness"],
                 "name": "Tags Bikez Chalakudy",
                 "telephone": "+91 7594954444",
+                "email": "info.tags.ckdy@gmail.com",
                 "address": {
                   "@type": "PostalAddress",
                   "streetAddress": "Chalakudy",

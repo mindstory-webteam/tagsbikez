@@ -45,6 +45,32 @@ export const metadata = {
 const ChalakudyPage = () => {
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": ["AutoDealer", "MotorcycleDealer", "LocalBusiness"],
+            "name": "Tags Bikez Chalakudy",
+            "url": "https://tagsbikez.com/royal-enfield-showroom-chalakudy",
+            "telephone": "+91 7594954444",
+            "email": "info.tags.ckdy@gmail.com",
+            "address": {
+              "@type": "PostalAddress",
+              "streetAddress": "Chalakudy",
+              "addressLocality": "Thrissur",
+              "addressRegion": "Kerala",
+              "postalCode": "680307",
+              "addressCountry": "IN",
+            },
+            "geo": {
+              "@type": "GeoCoordinates",
+              "latitude": 10.3105,
+              "longitude": 76.331,
+            },
+          }),
+        }}
+      />
        <HeroSection />
       <div id="models">
         <PopularBikes />

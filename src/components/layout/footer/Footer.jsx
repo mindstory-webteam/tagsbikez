@@ -59,7 +59,7 @@ const locations = [
     href: "/royal-enfield-showroom-chalakudy",
     sales: "+91 7594954444",
     service: "+91 7594960060",
-    email: "info.tags.ptkl@gmail.com",
+    email: "info.tags.ckdy@gmail.com",
   },
 ];
 

@@ -90,7 +90,7 @@ const locations = [
     href: '/royal-enfield-showroom-chalakudy',
     sales: '7594954444',
     service: '7594960060',
-    email: 'info.tags.ptkl@gmail.com',
+    email: 'info.tags.ckdy@gmail.com',
     mapUrl: '#',
     coords: [76.3310, 10.3105],
     socials: {
@@ -759,9 +759,15 @@ const ContactSection = () => {
                 <span><strong>Email:</strong> {loc.email}</span>
               </div>
               <div className="loc-social-row">
-                <a href={loc.socials.whatsapp} target="_blank" rel="noopener noreferrer" className="loc-social-btn whatsapp" aria-label="WhatsApp"><FaWhatsapp /></a>
-                <a href={loc.socials.facebook} target="_blank" rel="noopener noreferrer" className="loc-social-btn facebook" aria-label="Facebook"><FaFacebookF /></a>
-                <a href={loc.socials.instagram} target="_blank" rel="noopener noreferrer" className="loc-social-btn instagram" aria-label="Instagram"><FaInstagram /></a>
+                {loc.socials.whatsapp && loc.socials.whatsapp !== '#' && (
+                  <a href={loc.socials.whatsapp} target="_blank" rel="noopener noreferrer" className="loc-social-btn whatsapp" aria-label="WhatsApp"><FaWhatsapp /></a>
+                )}
+                {loc.socials.facebook && loc.socials.facebook !== '#' && (
+                  <a href={loc.socials.facebook} target="_blank" rel="noopener noreferrer" className="loc-social-btn facebook" aria-label="Facebook"><FaFacebookF /></a>
+                )}
+                {loc.socials.instagram && loc.socials.instagram !== '#' && (
+                  <a href={loc.socials.instagram} target="_blank" rel="noopener noreferrer" className="loc-social-btn instagram" aria-label="Instagram"><FaInstagram /></a>
+                )}
               </div>
               {loc.mapUrl !== '#' && (
                 <div style={{ marginTop: 'auto', paddingTop: '16px' }}>
