@@ -241,7 +241,7 @@ const ContactSection = () => {
           gap: 40px;
         }
 
-        .contact-header h1 {
+        .contact-header h2 {
           font-size: 42px;
           font-weight: 400;
           line-height: 1.1;
@@ -713,7 +713,7 @@ const ContactSection = () => {
 
         @media (max-width: 768px) {
           .contact-header { flex-direction: column; align-items: flex-start; gap: 24px; }
-          .contact-header h1 { font-size: 32px; }
+          .contact-header h2 { font-size: 32px; }
           .form-cell { padding: 40px 24px; }
           .showroom-grid { grid-template-columns: 1fr; }
           .rsa-services-list { grid-template-columns: 1fr; gap: 24px; }
@@ -726,7 +726,7 @@ const ContactSection = () => {
         @media (max-width: 640px) {
           .contact-container { padding: 40px 16px 60px 16px; }
           .contact-header { margin-bottom: 48px; }
-          .contact-header h1 { font-size: 28px; }
+          .contact-header h2 { font-size: 28px; }
           .showroom-grid { margin-bottom: 48px; }
           .rsa-section { margin-bottom: 48px; }
           .rsa-left, .rsa-right { padding: 32px 20px; }
@@ -738,7 +738,7 @@ const ContactSection = () => {
 
       <div className="contact-container">
         <header className="contact-header">
-          <h1>Let&apos;s Start a<br />Conversation.</h1>
+          <h2>Let&apos;s Start a<br />Conversation.</h2>
           <div className="contact-header-right">
             <p>Get in touch with our nearest showroom for sales, service, or any inquiries.</p>
           </div>

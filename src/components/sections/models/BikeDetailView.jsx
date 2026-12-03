@@ -555,7 +555,7 @@ const BikeDetailView = ({ bike }) => {
 
         <div className="bdv-content-side">
           <div className="bdv-text-wrap">
-            <h1 className="bdv-title">{displayName}</h1>
+            <h2 className="bdv-title">{displayName}</h2>
             {selectedColor.price && (
               <div className="bdv-price-wrap">
                 <span className="bdv-price">{selectedColor.price}</span>
