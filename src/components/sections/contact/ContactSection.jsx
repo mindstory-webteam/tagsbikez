@@ -96,7 +96,7 @@ const locations = [
     socials: {
       whatsapp: 'https://wa.me/917594954444',
       facebook: 'https://www.facebook.com/tagsbikez',
-      instagram: '#',
+      instagram: 'https://www.instagram.com/tagsbikez_chalakudy/',
     },
   },
 ];
